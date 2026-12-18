@@ -1,4 +1,5 @@
 import "./App.css";
+import { useState } from "react";
 import {
   Heart,
   LayoutDashboard,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 
 function App() {
+  const [showRequestForm, setShowRequestForm] = useState(false);
   return (
     <div className="app">
       <aside className="sidebar">
@@ -115,7 +117,15 @@ function App() {
               <div className="action-icon orange"><HandHeart /></div>
               <h3>Request assistance</h3>
               <p>Find blankets, warm clothing, food and shelter support.</p>
-              <a href="#">Get help <ArrowUpRight size={16} /></a>
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowRequestForm(true);
+                }}
+              >
+                Get help <ArrowUpRight size={16} />
+              </a>
             </div>
             <div className="action-card">
               <div className="action-icon green"><Heart /></div>
@@ -130,6 +140,65 @@ function App() {
               <a href="#">Join network <ArrowUpRight size={16} /></a>
             </div>
           </div>
+          
+{showRequestForm && (
+  <div className="request-form-container">
+    <h2>Request Winter Assistance</h2>
+    <p>Tell us what support you need.</p>
+
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
+        console.log(Object.fromEntries(formData.entries()));
+
+        alert("Your assistance request has been submitted!");
+        setShowRequestForm(false);
+      }}
+    >
+      <label>Full Name</label>
+      <input name="name" type="text" placeholder="Enter your name" required />
+
+      <label>Contact Number</label>
+      <input name="phone" type="tel" placeholder="Enter your phone number" required />
+
+      <label>Resource Required</label>
+      <select name="resource" required>
+        <option value="">Select a resource</option>
+        <option value="Blankets">Blankets</option>
+        <option value="Warm Clothing">Warm Clothing</option>
+        <option value="Food">Food</option>
+        <option value="Shelter">Shelter</option>
+      </select>
+
+      <label>Quantity Required</label>
+      <input name="quantity" type="number" min="1" placeholder="Enter quantity" required />
+
+      <label>Your Location</label>
+      <input name="location" type="text" placeholder="Enter your location" required />
+
+      <label>Urgency Level</label>
+      <select name="urgency" required>
+        <option value="">Select urgency</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+      </select>
+
+      <button type="submit" className="primary-btn">
+        Submit Request
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setShowRequestForm(false)}
+      >
+        Cancel
+      </button>
+    </form>
+  </div>
+)}
 
           <footer>WarmLink AI · Connecting kindness with need.</footer>
         </section>
